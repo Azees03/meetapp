@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest-ffmpeg
+    container_name: openclaw-mediamtx
+    restart: unless-stopped
+    ports:
+      - "8889:8889"       # WebRTC (WHIP & WHEP)
+      - "8189:8189/udp"   # WebRTC ICE / UDP traffic
+    volumes:
+      - ./mediamtx/mediamtx.yml:/mediamtx.yml
+    environment:
+      - MTX_WEBRTCADDITIONALHOSTS=${MTX_WEBRTCADDITIONALHOSTS:-127.0.0.1}
+
+  viewer-app:
+    build:
+      context: ./backend
+    container_name: openclaw-viewer
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app/frontend
+      - ./backend:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - mediamtx

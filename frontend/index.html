@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Masterclass</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- WHEP Client (Vanilla JS) -->
+    <script src="app.js" defer></script>
+    
+    <!-- Realtime Instructions Feature -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="announcements.js" defer></script>
+</head>
+<body>
+    <div id="loading" class="overlay active">
+        <div class="spinner"></div>
+        <p id="status-text">Connecting to OpenClaw Stream...</p>
+    </div>
+
+    <div class="video-container">
+        <!-- The video element for WebRTC playback -->
+        <video id="video-player" autoplay muted playsinline></video>
+        
+        <!-- Top Left LIVE Indicator -->
+        <div class="live-indicator" id="live-indicator">
+            <span class="dot"></span> LIVE
+        </div>
+
+        <!-- Live Instructions Panel (Sidebar) -->
+        <div id="announcement-panel" class="hidden">
+            <div class="panel-header">
+                <span class="panel-title">Instructor Notes</span>
+                <button id="btn-close-notes" aria-label="Close Notes">&times;</button>
+            </div>
+            <div id="announcement-list"></div>
+        </div>
+
+        <!-- Controls UI -->
+        <div class="controls" id="controls">
+            <div class="bottom-controls">
+                <button class="control-btn" id="btn-notes" aria-label="Instructor Notes">
+                    <span id="unread-badge" class="hidden"></span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </button>
+                <button class="control-btn" id="btn-unmute" aria-label="Unmute">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+                <button class="control-btn" id="btn-pip" aria-label="Picture-in-Picture">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <rect x="12" y="11" width="8" height="4" rx="1" ry="1"></rect>
+                    </svg>
+                </button>
+                <button class="control-btn" id="btn-fullscreen" aria-label="Fullscreen">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+###############################################
+# OpenClaw Masterclass - MediaMTX Configuration
+###############################################
+
+# General Settings
+logLevel: info
+logDestinations: [stdout]
+
+# API for stats (optional, useful for monitoring)
+api: yes
+apiAddress: :9997
+
+# We disable unused protocols to save resources and ensure stability.
+rtmp: no
+rtsp: no
+srt: no
+hls: no # We are focusing strictly on WebRTC (WHEP) for sub-second latency.
+
+# WebRTC (WHEP/WHIP) Configuration
+webrtc: yes
+webrtcAddress: :8889
+
+# Local UDP port for WebRTC ICE negotiation (must match docker-compose.yml)
+webrtcLocalUDPAddress: :8189
+
+# STUN servers disabled — not needed on LAN.
+# All devices are on the same subnet, so host ICE candidates are sufficient.
+# This ensures 100% offline operation with zero internet dependency.
+webrtcICEServers2: []
+
+###############################################
+# Path Settings
+###############################################
+paths:
+  # This configures the default path, which will be accessible via:
+  # WHIP: http://<server-ip>:8555/openclaw/whip
+  # WHEP: http://<server-ip>:8889/openclaw/whep
+  openclaw:
+    # No authentication needed for local MVP
+    # runOnDemand could be used here to run ffmpeg if needed, but we rely on OBS.
